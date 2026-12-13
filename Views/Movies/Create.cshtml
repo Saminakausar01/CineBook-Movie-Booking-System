@@ -1,0 +1,69 @@
+@model CineBook.Models.Movie
+
+@{
+    ViewData["Title"] = "Add New Movie";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h3 class="mb-0">Add New Movie</h3>
+        </div>
+
+        <div class="card-body">
+            <form asp-controller="Movies" asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label">Movie Title</label>
+                    <input asp-for="Title" class="form-control" placeholder="Enter movie title" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label">Description</label>
+                    <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter movie description"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Genre" class="form-label">Genre</label>
+                    <select asp-for="Genre" class="form-select">
+                        <option value="">-- Select Genre --</option>
+                        <option>Comedy</option>
+                        <option>Animation</option>
+                        <option>Horror</option>
+                        <option>Action</option>
+                        <option>Drama</option>
+                        <option>Adventure</option>
+                        <option>Romance</option>
+                    </select>
+                    <span asp-validation-for="Genre" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Rating" class="form-label">Rating (0–10)</label>
+                    <input asp-for="Rating" type="number" min="0" max="10" step="0.1" class="form-control" placeholder="e.g. 8.5" />
+                    <span asp-validation-for="Rating" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PosterUrl" class="form-label">Movie Poster URL</label>
+                    <input asp-for="PosterUrl" type="url" class="form-control" placeholder="Paste image URL" />
+                    <span asp-validation-for="PosterUrl" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TrailerUrl" class="form-label">Trailer URL</label>
+                    <input asp-for="TrailerUrl" type="url" class="form-control" placeholder="Paste trailer URL" />
+                    <span asp-validation-for="TrailerUrl" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-danger">Save Movie</button>
+                <a asp-controller="Movies" asp-action="Index" class="btn btn-secondary">Back to Movies</a>
+            </form>
+        </div>
+    </div>
+</div>

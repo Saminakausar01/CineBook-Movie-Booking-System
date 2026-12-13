@@ -1,0 +1,49 @@
+﻿@model IEnumerable<CineBook.Models.Review>
+
+@{
+    ViewData["Title"] = "Movie Reviews";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Movie Reviews & Ratings</h2>
+    <a asp-controller="Reviews"
+       asp-action="Create"
+       class="btn btn-primary mb-3">
+        + Add Review
+    </a>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Movie</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var review in Model)
+                {
+                    <tr>
+                        <td>@(review.Movie?.Title ?? "Unknown Movie")</td>
+                        <td>@review.Rating / 5</td>
+                        <td>@review.Comment</td>
+                        <td>@review.CreatedAt.ToShortDateString()</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No reviews available yet.</p>
+    }
+
+    <a asp-controller="Admin"
+       asp-action="Dashboard"
+       class="btn btn-secondary">
+        Back to Dashboard
+    </a>
+</div>

@@ -1,0 +1,97 @@
+@model Booking
+@using CineBook.Models
+@{
+    ViewData["Title"] = "Create Booking";
+}
+
+<div class="container mt-4">
+    <h2>Create Booking</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                @* <div class="mb-3">
+                    <label asp-for="UserId" class="form-label">
+                        User ID
+                    </label>
+                    <input asp-for="UserId" class="form-control" />
+                    <span asp-validation-for="UserId"
+                          class="text-danger"></span>
+                </div>
+ *@
+
+                <div class="mb-3">
+                    <label asp-for="ShowtimeId" class="form-label">
+                        Movie / Date / Time
+                    </label>
+                    <select asp-for="ShowtimeId"
+                            asp-items="ViewBag.ShowtimeId"
+                            class="form-select">
+                        <option value="">Select Showtime</option>
+                    </select>
+                    <span asp-validation-for="ShowtimeId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TicketCategory" class="form-label">
+                        Ticket Category
+                    </label>
+                    <select asp-for="TicketCategory" class="form-select">
+                        <option value="">Select Category</option>
+                        <option value="Standard">Standard</option>
+                        <option value="Premium">Premium</option>
+                        <option value="VIP">VIP</option>
+                    </select>
+                    <span asp-validation-for="TicketCategory"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NumberOfTickets" class="form-label">
+                        Number of Tickets
+                    </label>
+                    <input asp-for="NumberOfTickets"
+                           type="number"
+                           min="1"
+                           class="form-control" />
+                    <span asp-validation-for="NumberOfTickets"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ChildConcessionCount" class="form-label">
+                        Child Concession Count (Age 3–12)
+                    </label>
+                    <input asp-for="ChildConcessionCount"
+                           type="number"
+                           min="0"
+                           value="0"
+                           class="form-control" />
+                    <span asp-validation-for="ChildConcessionCount"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Create Booking
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Back to List
+                </a>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

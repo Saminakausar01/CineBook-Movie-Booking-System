@@ -1,0 +1,82 @@
+@model IEnumerable<CineBook.Models.Booking>
+
+@{
+    ViewData["Title"] = "Booking History";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Booking History</h2>
+        <a asp-action="Create" class="btn btn-danger">+ New Booking</a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>User ID</th>
+                        <th>Movie</th>
+                        <th>Show Date</th>
+                        <th>Show Time</th>
+                        <th>Category</th>
+                        <th>Tickets</th>
+                        <th>Child Tickets</th>
+                        <th>Total Price</th>
+                        <th>Booking Number</th>
+                        <th>Booking Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.UserId</td>
+                            <td>@(item.Showtime?.Movie?.Title ?? "N/A")</td>
+                            <td>
+                                @(item.Showtime == null
+                                                        ? "N/A"
+                                                        : item.Showtime.ShowDate.ToString("dd-MMM-yyyy"))
+                                                                                                     </td>
+                                                                                                     <td>
+                                @(item.Showtime == null
+                                                        ? "N/A"
+                                                        : item.Showtime.ShowTime.ToString(@"hh\:mm"))
+                    </td>
+                    <td>@item.TicketCategory</td>
+                    <td>@item.NumberOfTickets</td>
+                    <td>@item.ChildConcessionCount</td>
+                    <td>Rs. @item.TotalPrice.ToString("N2")</td>
+                    <td><strong>@item.BookingNumber</strong></td>
+                    <td>@item.BookingDate.ToString("dd-MMM-yyyy")</td>
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@item.Id"
+                           class="btn btn-sm btn-info mb-1">Details</a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-warning mb-1">Edit</a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-danger mb-1">Delete</a>
+                            </td>
+                        </tr>
+                                }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No bookings found. Create your first booking.
+        </div>
+    }
+
+    <a asp-controller="Home" asp-action="Index"
+       class="btn btn-secondary mt-3">Back to Home</a>
+</div>

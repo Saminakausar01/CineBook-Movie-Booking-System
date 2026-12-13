@@ -1,0 +1,74 @@
+﻿@model IEnumerable<CineBook.Models.Movie>
+
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">Explore Movies</h1>
+            <p class="text-muted">Find your next favorite movie.</p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-danger">
+            + Add New Movie
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    @if (!string.IsNullOrEmpty(item.PosterUrl))
+                    {
+                        <img src="@item.PosterUrl"
+                             class="card-img-top"
+                             alt="@item.Title poster"
+                             style="width:100%; height:350px; object-fit:contain; background-color:#111;" />
+                    }
+                    else
+                    {
+                        <div class="d-flex align-items-center justify-content-center bg-dark text-white"
+                             style="height:350px;">
+                            <h4>No Poster Available</h4>
+                        </div>
+                    }
+                <div class="card-body d-flex flex-column">
+                    <h4 class="card-title fw-bold">@item.Title</h4>
+
+                    <p class="text-muted mb-2">
+                        Genre: @item.Genre
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Rating:</strong> ⭐ @item.Rating / 10
+                    </p>
+
+                    <p class="card-text">
+                        @(item.Description?.Length > 120
+                                                ? item.Description.Substring(0, 120) + "..."
+                                                : item.Description)
+                    </p>
+
+                        <div class="mt-auto">
+                            <a asp-action="Details"
+                               asp-route-id="@item.Id"
+                               class="btn btn-outline-danger">
+                                View Details
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@item.Id"
+                               class="btn btn-secondary">
+                                Edit
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                }
+    </div>
+</div>
+```

@@ -1,0 +1,302 @@
+﻿
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    body {
+        background: #080f1c;
+        color: #f1f5f9;
+    }
+
+    .admin-dashboard {
+        min-height: 85vh;
+        padding: 30px 0 50px;
+        color: #f1f5f9;
+    }
+
+    .dash-welcome {
+        background: linear-gradient(120deg, #18283e, #101827);
+        border: 1px solid #26374e;
+        border-radius: 18px;
+        padding: 30px;
+        margin-bottom: 28px;
+    }
+
+    .dash-welcome h1 {
+        font-weight: 800;
+        font-size: clamp(25px, 4vw, 36px);
+    }
+
+    .accent {
+        color: #ff4054;
+    }
+
+    .dash-subtitle {
+        color: #a9bad0;
+        margin-bottom: 0;
+    }
+
+    .dash-card {
+        height: 100%;
+        padding: 25px;
+        border-radius: 16px;
+        background: #111d2d;
+        border: 1px solid #25364c;
+        transition: transform .2s, border-color .2s;
+    }
+
+    .dash-card:hover {
+        transform: translateY(-5px);
+        border-color: #ff4054;
+    }
+
+    .dash-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        font-size: 25px;
+        margin-bottom: 20px;
+        background: #263d5c;
+    }
+
+    .icon-red { background: #54202d; }
+    .icon-blue { background: #173c63; }
+    .icon-green { background: #16483e; }
+    .icon-purple { background: #3b2862; }
+
+    .dash-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .dash-card p {
+        color: #a9bad0;
+        min-height: 45px;
+        font-size: 14px;
+    }
+
+    .dash-btn {
+        display: inline-block;
+        text-decoration: none;
+        color: white;
+        background: #ff4054;
+        border: 1px solid #ff4054;
+        padding: 10px 17px;
+        border-radius: 9px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .dash-btn:hover {
+        background: #df293f;
+        border-color: #df293f;
+        color: white;
+    }
+
+    .dash-btn-outline {
+        background: transparent;
+        border-color: #40536d;
+    }
+
+    .dash-btn-outline:hover {
+        background: #25364c;
+        border-color: #526985;
+    }
+
+    .section-heading {
+        font-weight: 750;
+        margin-bottom: 20px;
+    }
+
+    .dash-footer {
+        color: #8193aa;
+        text-align: center;
+        border-top: 1px solid #26364a;
+        margin-top: 35px;
+        padding-top: 22px;
+        font-size: 13px;
+    }
+
+    @@media (max-width: 576px) {
+        .admin-dashboard {
+            padding-top: 18px;
+        }
+
+        .dash-welcome {
+            padding: 22px;
+        }
+
+        .dash-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="container admin-dashboard">
+
+    <!-- Welcome Banner -->
+    <div class="dash-welcome">
+        <div class="d-flex flex-wrap justify-content-between
+                    align-items-center gap-3">
+
+            <div>
+                <div class="accent fw-bold mb-2">
+                    CINEBOOK / ADMIN PANEL
+                </div>
+
+                <h1>
+                    Welcome Back, <span class="accent">Admin!</span>
+                </h1>
+
+                <p class="dash-subtitle">
+                    Manage your movies, showtimes and customer experience.
+                </p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="dash-btn dash-btn-outline">
+                    View Website
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Logout"
+                   class="dash-btn">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Management Cards -->
+    <h4 class="section-heading">Management Overview</h4>
+
+    <div class="row g-4">
+
+        <!-- Movies -->
+        <div class="col-sm-6 col-lg-3">
+            <div class="dash-card">
+                <div class="dash-icon icon-red">🎬</div>
+
+                <h3>Movies</h3>
+
+                <p>
+                    Add new films, update details, edit posters
+                    and manage your movie collection.
+                </p>
+
+                <a asp-controller="Movies"
+                   asp-action="Index"
+                   class="dash-btn w-100 text-center">
+                    Manage Movies →
+                </a>
+            </div>
+        </div>
+
+        <!-- Showtimes -->
+        <div class="col-sm-6 col-lg-3">
+            <div class="dash-card">
+                <div class="dash-icon icon-blue">▦</div>
+
+                <h3>Showtimes</h3>
+
+                <p>
+                    Manage screening dates, show timings
+                    and ticket prices.
+                </p>
+
+                <a asp-controller="Showtimes"
+                   asp-action="Index"
+                   class="dash-btn w-100 text-center">
+                    Manage Showtimes →
+                </a>
+            </div>
+        </div>
+
+        <!-- Bookings -->
+        <div class="col-sm-6 col-lg-3">
+            <div class="dash-card">
+                <div class="dash-icon icon-green">▣</div>
+
+                <h3>Bookings</h3>
+
+                <p>
+                    Access customer ticket reservations
+                    and booking information.
+                </p>
+
+                <a asp-controller="Bookings"
+                   asp-action="Index"
+                   class="dash-btn w-100 text-center">
+                    View Bookings →
+                </a>
+            </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="col-sm-6 col-lg-3">
+            <div class="dash-card">
+                <div class="dash-icon icon-purple">★</div>
+
+                <h3>Reviews</h3>
+
+                <p>
+                    Review customer feedback, ratings
+                    and movie comments.
+                </p>
+
+                <a asp-controller="Reviews"
+                   asp-action="Index"
+                   class="dash-btn w-100 text-center">
+                    View Reviews →
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <h4 class="section-heading mt-5">Quick Actions</h4>
+
+    <div class="dash-welcome">
+        <div class="row align-items-center g-3">
+
+            <div class="col-lg-8">
+                <h4 class="fw-bold">Keep CineBook Updated</h4>
+
+                <p class="dash-subtitle">
+                    Add movies and schedule their upcoming screenings
+                    to keep your cinema catalogue up to date.
+                </p>
+            </div>
+
+            <div class="col-lg-4 d-flex flex-wrap gap-2
+                        justify-content-lg-end">
+
+                <a asp-controller="Movies"
+                   asp-action="Create"
+                   class="dash-btn">
+                    + Add Movie
+                </a>
+
+                <a asp-controller="Showtimes"
+                   asp-action="Create"
+                   class="dash-btn dash-btn-outline">
+                    + Add Showtime
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    @* <div class="dash-footer">
+        © @DateTime.Now.Year CineBook · Your Movie. Your Experience.
+    </div> *@
+
+</div>

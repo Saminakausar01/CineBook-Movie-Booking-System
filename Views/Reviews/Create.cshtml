@@ -1,0 +1,42 @@
+﻿@model CineBook.Models.Review
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Add Review";
+}
+
+<div class="container mt-4">
+    <h2>Add Movie Review</h2>
+
+    <form asp-controller="Reviews" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label>Select Movie</label>
+            <select asp-for="MovieId"
+                    asp-items="@(new SelectList(ViewBag.Movies, "Id", "Title"))"
+                    class="form-control" required>
+                <option value="">-- Select Movie --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Your Name</label>
+            <input asp-for="UserId" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Rating (1–5)</label>
+            <input asp-for="Rating" type="number"
+                   min="1" max="5" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Comment</label>
+            <textarea asp-for="Comment" class="form-control" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </form>
+</div>

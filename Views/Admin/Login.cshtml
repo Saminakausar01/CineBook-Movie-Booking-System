@@ -1,0 +1,163 @@
+﻿@{
+    ViewData["Title"] = "Admin Login";
+}
+
+<style>
+    .login-page {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 15px;
+        background: linear-gradient(135deg, #11141c, #252b39);
+        border-radius: 12px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 430px;
+        padding: 35px;
+        background: #1c202b;
+        border: 1px solid #3b4150;
+        border-radius: 18px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .login-brand {
+        color: #f4bd50;
+        text-align: center;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 5px;
+    }
+
+    .login-subtitle {
+        color: #c5cad5;
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .login-card label {
+        color: #ffffff;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .login-card .form-control {
+        background-color: #292e3a;
+        color: #ffffff;
+        border: 1px solid #4a5060;
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+        .login-card .form-control::placeholder {
+            color: #b8bfcc;
+        }
+
+        .login-card .form-control:focus {
+            background-color: #292e3a;
+            color: #ffffff;
+            border-color: #f4bd50;
+            box-shadow: 0 0 0 3px rgba(244, 189, 80, 0.18);
+        }
+
+    .login-btn {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        border: none;
+        border-radius: 8px;
+        background: #f4bd50;
+        color: #171717;
+        font-weight: 800;
+        transition: 0.3s;
+    }
+
+        .login-btn:hover {
+            background: #ffd477;
+            transform: translateY(-1px);
+        }
+
+    .register-link {
+        display: block;
+        margin-top: 22px;
+        text-align: center;
+        color: #f4bd50;
+        text-decoration: none;
+    }
+
+        .register-link:hover {
+            color: #ffffff;
+        }
+</style>
+
+<div class="login-page">
+    <div class="login-card">
+
+        <div class="login-brand">CINEBOOK</div>
+        <p class="login-subtitle">Admin Panel Login</p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="Admin"
+              asp-action="Login"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input id="email"
+                       name="email"
+                       type="email"
+                       class="form-control"
+                       placeholder="Enter your email"
+                       autocomplete="username"
+                       required />
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input id="password"
+                       name="password"
+                       type="password"
+                       class="form-control"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required />
+            </div>
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3"></div>
+
+            <button type="submit" class="login-btn">
+                LOGIN
+            </button>
+
+            <a asp-controller="Admin"
+               asp-action="Register"
+               class="register-link">
+                Create New Admin Account
+            </a>
+
+            <a href="/" class="register-link" style="margin-top: 10px;">
+                ← Back to Home
+            </a>
+
+        </form>
+    </div>
+</div>

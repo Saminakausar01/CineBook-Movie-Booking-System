@@ -1,0 +1,61 @@
+﻿@model CineBook.Models.Admin
+
+@{
+    ViewData["Title"] = "Admin Register";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="text-center mb-4">Admin Registration</h2>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <form asp-controller="Admin" asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label">Full Name</label>
+                    <input asp-for="Name" class="form-control"
+                           placeholder="Enter your name" required />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email Address</label>
+                    <input asp-for="Email" type="email" class="form-control"
+                           placeholder="Enter your email" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password"
+                           class="form-control"
+                           placeholder="At least 6 characters"
+                           minlength="6" required />
+                </div>
+
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Register
+                </button>
+
+                <p class="text-center mt-3">
+                    Already have an account?
+                    <a asp-controller="Admin" asp-action="Login">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
